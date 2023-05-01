@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Julius Ndambuki - Backend Developer specializing in cloud-based backend systems and APIs.">
+    <meta name="author" content="Julius Ndambuki">
+    <title>Julius Ndambuki | Backend Developer</title>
+    <!-- font icons -->
+    <link rel="stylesheet" href="assets/vendors/themify-icons/css/themify-icons.css">
+    <!-- Bootstrap + Meyawo main styles -->
+    <link rel="stylesheet" href="assets/css/meyawo.css">
+    <!-- Enhanced Dark Neon Theme -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --neon-green: #00ff88;
+            --neon-cyan: #00d9ff;
+            --neon-purple: #b026ff;
+            --neon-pink: #ff00ff;
+            --dark-bg: #0a0a0f;
+            --dark-surface: #151520;
+            --dark-card: #1a1a2e;
+            --dark-border: #2a2a3e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --gradient-neon: linear-gradient(135deg, #00ff88 0%, #00d9ff 50%, #b026ff 100%);
+            --gradient-green: linear-gradient(135deg, #00ff88 0%, #00d9ff 100%);
+            --gradient-cyber: linear-gradient(135deg, #00d9ff 0%, #b026ff 100%);
+        }
+        
+        body {
+            background: var(--dark-bg) !important;
+            background-image: 
+                radial-gradient(at 20% 30%, rgba(0, 255, 136, 0.08) 0px, transparent 50%),
+                radial-gradient(at 80% 70%, rgba(0, 217, 255, 0.08) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(176, 38, 255, 0.04) 0px, transparent 50%),
+                linear-gradient(180deg, rgba(10, 10, 15, 0.9) 0%, rgba(21, 21, 32, 0.9) 100%);
+            color: var(--text-primary) !important;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-green);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-green);
+        }
+        
+        .custom-navbar {
+            background: rgba(10, 10, 15, 0.98) !important;
+            backdrop-filter: blur(30px) saturate(180%);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+            box-shadow: 
+                0 4px 30px rgba(0, 255, 136, 0.1),
+                0 1px 0 rgba(0, 255, 136, 0.05);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .custom-navbar .logo {
+            color: var(--neon-green) !important;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+            text-shadow: 
+                0 0 10px rgba(0, 255, 136, 0.5),
+                0 0 20px rgba(0, 255, 136, 0.3);
+            letter-spacing: -0.5px;
+            transition: all 0.3s ease;
+        }
+        
+        .custom-navbar .logo:hover {
+            text-shadow: 
+                0 0 15px rgba(0, 255, 136, 0.8),
+                0 0 30px rgba(0, 255, 136, 0.5);
+            transform: scale(1.05);
+        }
+        
+        .custom-navbar .link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .custom-navbar .link:hover {
+            color: var(--neon-green) !important;
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .custom-navbar .link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gradient-green);
+            border-radius: 2px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+        
+        .custom-navbar .link:hover::after {
+            width: 80%;
+        }
+        
+        .custom-navbar .btn-primary {
+            margin-left: 1rem;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0a0a0f 0%, #151520 50%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 4rem;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 136, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0, 217, 255, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 50% 20%, rgba(176, 38, 255, 0.08) 0%, transparent 50%);
+            animation: pulse 6s ease-in-out infinite;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 30%, rgba(0, 255, 136, 0.03) 50%, transparent 70%),
+                linear-gradient(-45deg, transparent 30%, rgba(0, 217, 255, 0.03) 50%, transparent 70%);
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header-title {
+            color: var(--text-primary) !important;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-shadow: 
+                0 0 20px rgba(0, 255, 136, 0.3),
+                0 0 40px rgba(0, 255, 136, 0.2),
+                0 0 60px rgba(0, 255, 136, 0.1);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .header-title .up {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        
+        .header-title .down {
+            display: block;
+            background: var(--gradient-neon);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 4.5rem;
+            font-weight: 800;
+        }
+        
+        .header-subtitle {
+            color: var(--neon-green) !important;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section {
+            background: transparent !important;
+            position: relative;
+            padding: 5rem 0;
+        }
+        
+        .section.pt-0 {
+            padding-top: 3rem;
+        }
+        
+        .section-title {
+            color: var(--text-primary) !important;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-green);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+        
+        .section-subtitle {
+            color: var(--neon-cyan) !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .service-card,
+        .testimonial-card,
+        .blog-card,
+        .pricing-card {
+            background: var(--dark-card) !important;
+            border: 1px solid var(--dark-border) !important;
+            border-radius: 20px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+            height: 100%;
+        }
+        
+        .service-card::before,
+        .testimonial-card::before,
+        .blog-card::before,
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.08), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .service-card::after,
+        .testimonial-card::after,
+        .blog-card::after,
+        .pricing-card::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-neon);
+            border-radius: 20px;
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.5s ease;
+            filter: blur(10px);
+        }
+        
+        .service-card:hover::before,
+        .testimonial-card:hover::before,
+        .blog-card:hover::before,
+        .pricing-card:hover::before {
+            left: 100%;
+        }
+        
+        .service-card:hover::after,
+        .testimonial-card:hover::after,
+        .blog-card:hover::after,
+        .pricing-card:hover::after {
+            opacity: 0.3;
+        }
+        
+        .service-card:hover,
+        .testimonial-card:hover,
+        .blog-card:hover,
+        .pricing-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            border-color: var(--neon-green) !important;
+            box-shadow: 
+                0 15px 50px rgba(0, 255, 136, 0.25),
+                0 0 30px rgba(0, 255, 136, 0.15),
+                inset 0 0 30px rgba(0, 255, 136, 0.08);
+        }
+        
+        .service-card .icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 15px rgba(0, 255, 136, 0.6));
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .icon {
+            transform: scale(1.1) rotate(5deg);
+            filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.8));
+        }
+        
+        .service-card .title,
+        .testimonial-card-title,
+        .blog-card-title,
+        .pricing-card-title {
+            color: var(--text-primary) !important;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .service-card:hover .title {
+            color: var(--neon-green) !important;
+        }
+        
+        .service-card .subtitle,
+        .testimonial-card-subtitle,
+        .blog-card-body p {
+            color: var(--text-secondary) !important;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+        
+        .service-card .body {
+            padding: 0;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-neon) !important;
+            border: none !important;
+            border-radius: 12px;
+            padding: 16px 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark-bg) !important;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 4px 20px rgba(0, 255, 136, 0.4),
+                0 0 25px rgba(0, 255, 136, 0.2),
+                inset 0 0 10px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 
+                0 10px 35px rgba(0, 255, 136, 0.6),
+                0 0 40px rgba(0, 255, 136, 0.4),
+                inset 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--neon-green) !important;
+            color: var(--neon-green) !important;
+            border-radius: 12px;
+            padding: 14px 38px;
+            font-weight: 700;
+            font-size: 1rem;
+            background: transparent !important;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 136, 0.2),
+                inset 0 0 20px rgba(0, 255, 136, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-outline-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-green);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+        
+        .btn-outline-primary:hover::before {
+            left: 0;
+        }
+        
+        .btn-outline-primary:hover {
+            color: var(--dark-bg) !important;
+            border-color: var(--neon-cyan) !important;
+            transform: translateY(-4px);
+            box-shadow: 
+                0 8px 25px rgba(0, 255, 136, 0.5),
+                0 0 30px rgba(0, 255, 136, 0.3),
+                inset 0 0 25px rgba(0, 255, 136, 0.1);
+        }
+        
+        .portfolio-card-overlay {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.95) 0%, rgba(0, 217, 255, 0.95) 100%) !important;
+        }
+        
+        .pricing-card-header {
+            background: var(--gradient-neon);
+            border-radius: 16px 16px 0 0;
+            padding: 2rem;
+        }
+        
+        .pricing-card-footer {
+            color: var(--neon-green) !important;
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+        
+        .section-sm.bg-primary {
+            background: var(--gradient-neon) !important;
+        }
+        
+        .footer {
+            background: var(--dark-surface) !important;
+            border-top: 1px solid var(--dark-border);
+        }
+        
+        .footer a {
+            color: var(--neon-green) !important;
+            transition: all 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: var(--neon-cyan) !important;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.6);
+        }
+        
+        .form-control {
+            background: var(--dark-card) !important;
+            border: 2px solid var(--dark-border) !important;
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: var(--text-primary) !important;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control::placeholder {
+            color: var(--text-secondary) !important;
+        }
+        
+        .form-control:focus {
+            border-color: var(--neon-green) !important;
+            background: var(--dark-surface) !important;
+            box-shadow: 
+                0 0 0 3px rgba(0, 255, 136, 0.1),
+                0 0 20px rgba(0, 255, 136, 0.2);
+        }
+        
+        .about-caption p {
+            color: var(--text-secondary) !important;
+            line-height: 1.8;
+        }
+        
+        a {
+            color: var(--neon-green);
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px rgba(0, 217, 255, 0.6);
+        }
+        
+        .blog-card-link {
+            color: var(--neon-green) !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .blog-card-caption a {
+            color: var(--neon-cyan) !important;
+        }
+        
+        .overlay {
+            background: rgba(10, 10, 15, 0.7) !important;
+        }
+        
+        .about-img-holder {
+            border: 3px solid var(--neon-green);
+            border-radius: 20px;
+            box-shadow: 
+                0 0 40px rgba(0, 255, 136, 0.4),
+                inset 0 0 40px rgba(0, 255, 136, 0.1),
+                0 0 80px rgba(0, 255, 136, 0.2);
+            padding: 10px;
+            background: var(--dark-card);
+            transition: all 0.5s ease;
+        }
+        
+        .about-img-holder:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 60px rgba(0, 255, 136, 0.6),
+                inset 0 0 50px rgba(0, 255, 136, 0.15),
+                0 0 100px rgba(0, 255, 136, 0.3);
+        }
+        
+        .about-caption {
+            padding: 2rem;
+        }
+        
+        .about-caption p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+        
+        .portfolio-card {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .portfolio-card-img {
+            transition: transform 0.5s ease;
+        }
+        
+        .portfolio-card:hover .portfolio-card-img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-card-overlay {
+            background: var(--gradient-neon) !important;
+            opacity: 0.95;
+        }
+        
+        .portfolio-card-caption h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .pricing-card-header {
+            background: var(--gradient-neon);
+            border-radius: 20px 20px 0 0;
+            padding: 2.5rem;
+            text-align: center;
+        }
+        
+        .pricing-card-icon {
+            filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.3));
+        }
+        
+        .pricing-card-body {
+            padding: 2rem;
+        }
+        
+        .pricing-card-list p {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card-list p:hover {
+            color: var(--neon-green);
+            padding-left: 1rem;
+        }
+        
+        .pricing-card-footer {
+            padding: 1.5rem 2rem;
+            background: rgba(0, 255, 136, 0.05);
+            border-top: 1px solid rgba(0, 255, 136, 0.1);
+        }
+        
+        .testimonial-card-body {
+            padding: 2rem;
+        }
+        
+        .blog-card-header {
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .blog-card-img {
+            transition: transform 0.5s ease;
+        }
+        
+        .blog-card:hover .blog-card-img {
+            transform: scale(1.1);
+        }
+        
+        .blog-card-body {
+            padding: 2.5rem;
+        }
+        
+        .blog-card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-control {
+            font-size: 1rem;
+        }
+        
+        .footer {
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2.5rem;
+            }
+            
+            .header-title .down {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .service-card,
+            .testimonial-card,
+            .blog-card,
+            .pricing-card {
+                margin-bottom: 2rem;
+            }
+        }
+        
+        /* Loading animation */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+    </style>
+</head>
+
+<body data-spy="scroll" data-target=".navbar" data-offset="40" id="home">
+
+    <!-- Page Navbar -->
+    <nav class="custom-navbar" data-spy="affix" data-offset-top="20">
+        <div class="container">
+            <a class="logo" href="#">Julius Ndambuki</a>
+            <ul class="nav">
+                <li class="item">
+                    <a class="link" href="#home">Home</a>
+                </li>
+                <li class="item">
+                    <a class="link" href="#about">About</a>
+                </li>
+                <li class="item">
+                    <a class="link" href="#portfolio">Portfolio</a>
+                </li>
+                <li class="item">
+                    <a class="link" href="#testmonial">Expertise</a>
+                </li>
+                <li class="item">
+                    <a class="link" href="#blog">Experience</a>
+                </li>
+                <li class="item">
+                    <a class="link" href="#contact">Contact</a>
+                </li>
+                <li class="item ml-md-3">
+                    <a href="https://github.com/JuliusNdambuki22" target="_blank" class="btn btn-primary">GitHub</a>
+                </li>
+            </ul>
+            <a href="javascript:void(0)" id="nav-toggle" class="hamburger hamburger--elastic">
+                <div class="hamburger-box">
+                    <div class="hamburger-inner"></div>
+                </div>
+            </a>
+        </div>
+    </nav><!-- End of Page Navbar -->
+
+    <!-- page header -->
+    <header id="home" class="header">
+        <div class="overlay"></div>
+        <div class="header-content container">
+            <h1 class="header-title">
+                <span class="up">HI!</span>
+                <span class="down">I am Julius Ndambuki</span>
+            </h1>
+            <p class="header-subtitle">BACKEND DEVELOPER</p>
+
+            <a href="https://github.com/JuliusNdambuki22" target="_blank" class="btn btn-primary">View My GitHub</a>
+        </div>
+    </header><!-- end of page header -->
+
+    <!-- about section -->
+    <section class="section pt-0" id="about">
+        <!-- container -->
+        <div class="container text-center">
+            <!-- about wrapper -->
+            <div class="about">
+                <div class="about-img-holder">
+                    <img src="assets/imgs/man.png" class="about-img"
+                        alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page">
+                </div>
+                <div class="about-caption">
+                    <p class="section-subtitle">Who Am I ?</p>
+                    <h2 class="section-title mb-3">About Me</h2>
+                    <p>
+                        I am a dedicated Backend Developer with a strong focus on building scalable, cloud-native backend systems 
+                        and APIs. My expertise lies in designing and developing robust server-side applications that leverage 
+                        cloud infrastructure for optimal performance, reliability, and scalability.
+                        <br><br>
+                        With hands-on experience in cloud platforms including AWS, Azure, and GCP, I specialize in building RESTful 
+                        and GraphQL APIs, microservices architectures, serverless functions, and cloud database solutions. I am 
+                        passionate about writing clean, efficient backend code and implementing best practices for cloud-based 
+                        backend systems that power modern applications.
+                    </p>
+                    <a href="https://github.com/JuliusNdambuki22" target="_blank" class="btn-rounded btn btn-outline-primary mt-4">View GitHub Profile</a>
+                </div>
+            </div><!-- end of about wrapper -->
+        </div><!-- end of container -->
+    </section> <!-- end of about section -->
+
+    <!-- service section -->
+    <section class="section" id="service">
+        <div class="container text-center">
+            <p class="section-subtitle">What I Do ?</p>
+            <h6 class="section-title mb-6">Services & Skills</h6>
+            <!-- row -->
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="body">
+                            <img src="assets/imgs/pencil-case.svg"
+                                alt="Cloud Backend Development"
+                                class="icon">
+                            <h6 class="title">Cloud Backend Development</h6>
+                            <p class="subtitle">Building scalable backend systems on AWS, Azure, and GCP. 
+                                Developing cloud-native APIs, microservices, and serverless architectures.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="body">
+                            <img src="assets/imgs/responsive.svg"
+                                alt="API Development"
+                                class="icon">
+                            <h6 class="title">API Development</h6>
+                            <p class="subtitle">Designing and developing RESTful and GraphQL APIs. 
+                                Building robust backend services with proper authentication, authorization, and data validation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="body">
+                            <img src="assets/imgs/toolbox.svg"
+                                alt="Database Management"
+                                class="icon">
+                            <h6 class="title">Database Management</h6>
+                            <p class="subtitle">Working with cloud databases including DynamoDB, Cosmos DB, 
+                                Firestore, RDS, and MongoDB Atlas. Optimizing queries and database performance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="body">
+                            <img src="assets/imgs/analytics.svg"
+                                alt="Serverless Architecture"
+                                class="icon">
+                            <h6 class="title">Serverless Architecture</h6>
+                            <p class="subtitle">Building serverless applications using AWS Lambda, Azure Functions, 
+                                and Google Cloud Functions. Implementing event-driven architectures and cloud workflows.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Skills Row -->
+            <div class="row mt-5">
+                <div class="col-md-12">
+                    <h6 class="section-title mb-4">Technical Skills</h6>
+                    <div class="row">
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <div class="service-card">
+                                <div class="body">
+                                    <h6 class="title">Backend Languages</h6>
+                                    <p class="subtitle">Node.js, Python, Java, Go, PHP, C#</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <div class="service-card">
+                                <div class="body">
+                                    <h6 class="title">Cloud Platforms</h6>
+                                    <p class="subtitle">AWS, Azure, GCP, Serverless Framework</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <div class="service-card">
+                                <div class="body">
+                                    <h6 class="title">Databases & Storage</h6>
+                                    <p class="subtitle">PostgreSQL, MongoDB, DynamoDB, Redis, S3, Cosmos DB</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <div class="service-card">
+                                <div class="body">
+                                    <h6 class="title">Backend Frameworks</h6>
+                                    <p class="subtitle">Express.js, Django, Flask, Spring Boot, FastAPI, NestJS</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- end of row -->
+        </div>
+    </section><!-- end of service section -->
+
+    <!-- portfolio section -->
+    <section class="section" id="portfolio">
+        <div class="container text-center">
+            <p class="section-subtitle">What I Did ?</p>
+            <h6 class="section-title mb-6">Projects & Portfolio</h6>
+            <!-- row -->
+            <div class="row">
+                <div class="col-md-4">
+                    <a href="https://github.com/JuliusNdambuki22" target="_blank" class="portfolio-card">
+                        <img src="assets/imgs/folio-1.jpg" class="portfolio-card-img"
+                            alt="Cloud Backend APIs">
+                        <span class="portfolio-card-overlay">
+                            <span class="portfolio-card-caption">
+                                <h4>Cloud Backend APIs</h4>
+                                    <p class="font-weight-normal">Category: RESTful & GraphQL APIs</p>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="https://github.com/JuliusNdambuki22" target="_blank" class="portfolio-card">
+                        <img class="portfolio-card-img" src="assets/imgs/folio-2.jpg" class="img-responsive rounded"
+                            alt="Microservices Architecture">
+                        <span class="portfolio-card-overlay">
+                            <span class="portfolio-card-caption">
+                                <h4>Microservices Architecture</h4>
+                                    <p class="font-weight-normal">Category: Cloud-Native Backend Systems</p>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="https://github.com/JuliusNdambuki22" target="_blank" class="portfolio-card">
+                        <img class="portfolio-card-img" src="assets/imgs/folio-3.jpg" class="img-responsive rounded"
+                            alt="Serverless Functions">
+                        <span class="portfolio-card-overlay">
+                            <span class="portfolio-card-caption">
+                                <h4>Serverless Functions</h4>
+                                    <p class="font-weight-normal">Category: AWS Lambda & Cloud Functions</p>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+            </div><!-- end of row -->
+        </div><!-- end of container -->
+    </section> <!-- end of portfolio section -->
+
+    <!-- expertise section -->
+    <section class="section" id="pricing">
+        <div class="container text-center">
+            <p class="section-subtitle">My Expertise</p>
+            <h6 class="section-title mb-6">Areas of Specialization</h6>
+            <!-- row -->
+            <div class="pricing-wrapper">
+                <div class="pricing-card">
+                    <div class="pricing-card-header">
+                        <img class="pricing-card-icon" src="assets/imgs/scooter.svg"
+                            alt="Cloud Backend Development">
+                    </div>
+                    <div class="pricing-card-body">
+                        <h6 class="pricing-card-title">Cloud Backend Development</h6>
+                        <div class="pricing-card-list">
+                            <p>AWS Lambda & API Gateway</p>
+                            <p>Azure Functions & App Service</p>
+                            <p>GCP Cloud Functions & Cloud Run</p>
+                            <p>Microservices Architecture</p>
+                            <p>Container Orchestration (K8s)</p>
+                            <p>Cloud-Native Backend Systems</p>
+                        </div>
+                    </div>
+                    <div class="pricing-card-footer">
+                        <span>Cloud</span>
+                        <span>Backend</span>
+                    </div>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-card-header">
+                        <img class="pricing-card-icon" src="assets/imgs/shipped.svg"
+                            alt="API Development">
+                    </div>
+                    <div class="pricing-card-body">
+                        <h6 class="pricing-card-title">API Development</h6>
+                        <div class="pricing-card-list">
+                            <p>RESTful API Design & Development</p>
+                            <p>GraphQL API Implementation</p>
+                            <p>API Authentication & Authorization</p>
+                            <p>API Gateway Configuration</p>
+                            <p>API Documentation & Testing</p>
+                            <p>Rate Limiting & Security</p>
+                        </div>
+                    </div>
+                    <div class="pricing-card-footer">
+                        <span>API</span>
+                        <span>Development</span>
+                    </div>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-card-header">
+                        <img class="pricing-card-icon" src="assets/imgs/startup.svg"
+                            alt="Database & Storage">
+                    </div>
+                    <div class="pricing-card-body">
+                        <h6 class="pricing-card-title">Database & Storage</h6>
+                        <div class="pricing-card-list">
+                            <p>Cloud Database Management</p>
+                            <p>NoSQL & SQL Database Design</p>
+                            <p>Database Optimization & Scaling</p>
+                            <p>Cloud Storage Integration</p>
+                            <p>Data Migration & ETL</p>
+                            <p>Caching Strategies (Redis)</p>
+                        </div>
+                    </div>
+                    <div class="pricing-card-footer">
+                        <span>Database</span>
+                        <span>Expert</span>
+                    </div>
+                </div>
+
+            </div><!-- end of pricing wrapper -->
+        </div> <!-- end of container -->
+    </section><!-- end of expertise section -->
+
+    <!-- section -->
+    <section class="section-sm bg-primary">
+        <!-- container -->
+        <div class="container text-center text-sm-left">
+            <!-- row -->
+            <div class="row align-items-center">
+                <div class="col-sm offset-md-1 mb-4 mb-md-0">
+                    <h6 class="title text-light">Want to work with me?</h6>
+                    <p class="m-0 text-light">Always feel Free to Contact & Hire me</p>
+                </div>
+                <div class="col-sm offset-sm-2 offset-md-3">
+                    <a href="https://github.com/JuliusNdambuki22" target="_blank" class="btn btn-lg my-font btn-light rounded">View GitHub</a>
+                </div>
+            </div> <!-- end of row -->
+        </div> <!-- end of container -->
+    </section> <!-- end of section -->
+
+    <!-- competencies section -->
+    <section class="section" id="testmonial">
+        <div class="container text-center">
+            <p class="section-subtitle">Professional Focus</p>
+            <h6 class="section-title mb-6">Core Competencies</h6>
+
+            <!-- row -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="testimonial-card">
+                        <div class="testimonial-card-body">
+                            <p class="testimonial-card-subtitle">Specialized in building scalable backend systems and APIs 
+                                on cloud platforms including AWS, Azure, and GCP. Expert in developing microservices, 
+                                serverless functions, and cloud-native backend architectures. Proficient in designing 
+                                robust, high-performance backend systems that leverage cloud infrastructure.</p>
+                            <h6 class="testimonial-card-title">Cloud Backend Architect</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="testimonial-card">
+                        <div class="testimonial-card-body">
+                            <p class="testimonial-card-subtitle">Experienced in API development and database management with 
+                                expertise in RESTful and GraphQL APIs, cloud databases, and data modeling. Proficient in 
+                                Node.js, Python, Java, and Go for building efficient backend services. Skilled in optimizing 
+                                database performance and implementing caching strategies for cloud applications.</p>
+                            <h6 class="testimonial-card-title">API & Database Specialist</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- end of container -->
+    </section> <!-- end of competencies section -->
+
+    <!-- experience section -->
+    <section class="section" id="blog">
+        <!-- container -->
+        <div class="container text-center">
+            <p class="section-subtitle">Professional Experience</p>
+            <h6 class="section-title mb-6">Key Areas of Expertise</h6>
+            <!-- blog-wrapper -->
+            <div class="blog-card">
+                <div class="blog-card-header">
+                    <img src="assets/imgs/img-1.jpg" class="blog-card-img"
+                        alt="Cloud Backend System Development">
+                </div>
+                <div class="blog-card-body">
+                    <h5 class="blog-card-title">Cloud Backend System Development</h5>
+
+                        <p class="blog-card-caption">
+                            <a href="#">By: Julius Ndambuki</a>
+                            <a href="https://github.com/JuliusNdambuki22" target="_blank"><i class="ti-github"></i> GitHub</a>
+                        </p>
+                        <p>Building scalable, high-performance backend systems deployed on cloud platforms including AWS, Azure, 
+                            and GCP. Specializing in microservices architecture, serverless functions, and cloud-native backend 
+                            development. Creating robust APIs and backend services that leverage cloud infrastructure for optimal 
+                            performance and scalability.</p>
+
+                        <p><b>Key Focus Areas:</b> RESTful & GraphQL API Development, Microservices Architecture, AWS Lambda & 
+                            API Gateway, Azure Functions & App Service, GCP Cloud Functions & Cloud Run, Docker & Kubernetes 
+                            Deployments, and Cloud Database Integration (DynamoDB, Cosmos DB, Firestore, RDS, MongoDB Atlas).</p>
+                        <p>Experienced in backend development with Node.js, Python, Java, and Go. Proficient in implementing 
+                            authentication, authorization, data validation, error handling, and logging. Skilled in optimizing 
+                            backend performance and implementing caching strategies for cloud applications.</p>
+
+                        <a href="https://github.com/JuliusNdambuki22" target="_blank" class="blog-card-link">View Projects on GitHub <i class="ti-angle-double-right"></i></a>
+                </div>
+            </div><!-- end of blog wrapper -->
+
+            <!-- blog-wrapper -->
+            <div class="blog-card">
+                <div class="blog-card-header">
+                    <img src="assets/imgs/img-2.jpg" class="blog-card-img"
+                        alt="API Development & Database Management">
+                </div>
+                <div class="blog-card-body">
+                    <h5 class="blog-card-title">API Development & Database Management</h5>
+
+                        <p class="blog-card-caption">
+                            <a href="#">By: Julius Ndambuki</a>
+                            <a href="https://github.com/JuliusNdambuki22" target="_blank"><i class="ti-github"></i> GitHub</a>
+                        </p>
+
+                        <p>Designing and developing robust APIs with proper authentication, authorization, rate limiting, and 
+                            error handling. Working with both RESTful and GraphQL APIs, implementing API gateways, and ensuring 
+                            API security and performance. Creating comprehensive API documentation and testing strategies.</p>
+                        <p>Managing cloud databases including PostgreSQL, MongoDB, DynamoDB, Redis, and cloud storage solutions. 
+                            Experienced in database design, query optimization, indexing strategies, and data migration. Skilled 
+                            in implementing database caching, connection pooling, and ensuring data consistency and reliability 
+                            in cloud environments.</p>
+
+                        <a href="https://github.com/JuliusNdambuki22" target="_blank" class="blog-card-link">Explore Backend Projects <i class="ti-angle-double-right"></i></a>
+                </div>
+            </div><!-- end of blog wrapper -->
+
+        </div><!-- end of container -->
+    </section><!-- end of experience section -->
+
+    <!-- contact section -->
+    <section class="section" id="contact">
+        <div class="container text-center">
+            <p class="section-subtitle">How can you communicate?</p>
+            <h6 class="section-title mb-5">Contact Me</h6>
+            <div class="mb-5">
+                <p class="mb-3">Connect with me on GitHub or reach out for backend development, cloud backend systems, API development, or database management services.</p>
+                <a href="https://github.com/JuliusNdambuki22" target="_blank" class="btn btn-primary btn-lg">
+                    <i class="ti-github"></i> Visit My GitHub Profile
+                </a>
+            </div>
+            <!-- contact form -->
+            <form action="" class="contact-form col-md-10 col-lg-8 m-auto">
+                <div class="form-row">
+                    <div class="form-group col-sm-6">
+                        <input type="text" size="50" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group col-sm-6">
+                        <input type="email" class="form-control" placeholder="Enter Email" required>
+                    </div>
+                    <div class="form-group col-sm-12">
+                        <textarea name="comment" id="comment" rows="6" class="form-control"
+                            placeholder="Write Something"></textarea>
+                    </div>
+                    <div class="form-group col-sm-12 mt-3">
+                        <input type="submit" value="Send Message" class="btn btn-outline-primary rounded">
+                    </div>
+                </div>
+            </form><!-- end of contact form -->
+        </div><!-- end of container -->
+    </section><!-- end of contact section -->
+
+    <!-- footer -->
+    <div class="container">
+        <footer class="footer">
+            <p class="mb-0">Copyright
+                <script>document.write(new Date().getFullYear())</script> &copy; <a
+                    href="https://github.com/JuliusNdambuki22" target="_blank">Julius Ndambuki</a> | Backend Developer
+            </p>
+            <div class="social-links text-right m-auto ml-sm-auto">
+                <a href="https://github.com/JuliusNdambuki22" target="_blank" class="link" title="GitHub"><i class="ti-github"></i></a>
+                <a href="https://github.com/JuliusNdambuki22" target="_blank" class="link" title="GitHub Profile"><i class="ti-link"></i></a>
+            </div>
+        </footer>
+    </div> <!-- end of page footer -->
+
+    <!-- core  -->
+    <script src="assets/vendors/jquery/jquery-3.4.1.js"></script>
+    <script src="assets/vendors/bootstrap/bootstrap.bundle.js"></script>
+
+    <!-- bootstrap 3 affix -->
+    <script src="assets/vendors/bootstrap/bootstrap.affix.js"></script>
+
+    <!-- Meyawo js -->
+    <script src="assets/js/meyawo.js"></script>
+
+</body>
+
+</html>
